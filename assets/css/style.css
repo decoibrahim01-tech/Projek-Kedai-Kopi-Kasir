@@ -1,0 +1,115 @@
+/* Kedai Kopi — Kasir & Menu Pelanggan.
+   Tema TERANG dan BERBEDA dari versi admin (yang memakai sidebar
+   cokelat/krem gelap): latar putih-krem, navigasi atas, aksen hijau
+   dan oranye, kartu produk. Tanpa CDN eksternal. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: #fdf8f0;
+  color: #2b2118;
+  line-height: 1.5;
+}
+a { color: #1b7a43; }
+h1 { font-size: 1.6rem; margin: 0.4rem 0 1rem; }
+h2 { font-size: 1.15rem; margin: 0 0 0.5rem; }
+.sub { color: #7a6a58; margin-top: -0.5rem; }
+
+/* Navigasi atas */
+.nav-atas { background: #ffffff; border-bottom: 3px solid #1b7a43; position: sticky; top: 0; z-index: 10; }
+.nav-dalam { max-width: 1100px; margin: 0 auto; padding: 0.6rem 1rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.logo { font-size: 1.3rem; font-weight: 800; color: #1b7a43; text-decoration: none; }
+.nav-menu { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+.nav-menu a { padding: 0.45rem 0.8rem; border-radius: 999px; text-decoration: none; color: #2b2118; font-weight: 600; }
+.nav-menu a.aktif { background: #1b7a43; color: #fff; }
+.nav-kanan { margin-left: auto; display: flex; align-items: center; gap: 0.6rem; }
+.nav-pengguna { font-size: 0.9rem; color: #7a6a58; }
+
+.wadah { max-width: 1100px; margin: 0 auto; padding: 1rem 1rem 3rem; }
+
+/* Tombol, form, pesan */
+.tombol { display: inline-block; background: #1b7a43; color: #fff; border: none; border-radius: 8px; padding: 0.6rem 1.1rem; font-size: 1rem; font-weight: 700; cursor: pointer; text-decoration: none; }
+.tombol:hover { background: #146031; }
+.tombol:disabled { background: #b9b0a6; cursor: not-allowed; }
+.tombol-sekunder { background: #fff; color: #2b2118; border: 1px solid #d8cbb8; }
+.tombol-sekunder:hover { background: #f3ead9; }
+.tombol-kecil { padding: 0.35rem 0.7rem; font-size: 0.9rem; }
+.tombol-lebar { width: 100%; margin-top: 0.5rem; }
+.form label { display: block; font-weight: 700; margin: 0.7rem 0 0.25rem; }
+.form input, .form select { width: 100%; padding: 0.55rem 0.7rem; border: 1px solid #d8cbb8; border-radius: 8px; font-size: 1rem; background: #fff; }
+.pesan-error { background: #fdecea; color: #7a1f1a; border: 1px solid #f5c6c2; padding: 0.7rem 1rem; border-radius: 8px; margin-bottom: 1rem; }
+.pesan-sukses { background: #e6f4ea; color: #146031; border: 1px solid #a3d9b1; padding: 0.7rem 1rem; border-radius: 8px; margin-bottom: 1rem; }
+.peringatan { background: #fff3cd; border: 1px solid #f0c36d; color: #6d4c00; padding: 0.7rem 1rem; border-radius: 8px; margin-bottom: 1rem; }
+.peringatan-kecil { color: #a33; font-weight: 700; }
+.akun-demo { margin-top: 1rem; background: #f3ead9; border-radius: 8px; padding: 0.8rem 1rem; font-size: 0.95rem; }
+.login-kartu { max-width: 420px; margin: 1rem auto; background: #fff; border: 1px solid #eadfce; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 10px rgba(60, 40, 20, 0.08); }
+.catatan-kaki { color: #9a8a76; font-size: 0.85rem; margin-top: 2.5rem; }
+
+/* Menu: filter + kartu produk */
+.filter-bar { display: flex; gap: 0.5rem; margin-bottom: 0.8rem; flex-wrap: wrap; }
+.filter-bar input[type="search"] { flex: 1; min-width: 200px; padding: 0.55rem 0.7rem; border: 1px solid #d8cbb8; border-radius: 8px; font-size: 1rem; }
+.chip-bar { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+.chip { padding: 0.35rem 0.9rem; border-radius: 999px; border: 1px solid #d8cbb8; background: #fff; color: #2b2118; text-decoration: none; font-weight: 600; }
+.chip.aktif { background: #f97316; border-color: #f97316; color: #fff; }
+.grid-produk { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+.kartu-produk { background: #fff; border: 1px solid #eadfce; border-radius: 12px; padding: 1rem; box-shadow: 0 2px 8px rgba(60, 40, 20, 0.06); }
+.kartu-produk.habis { opacity: 0.65; }
+.kartu-kategori { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #1b7a43; }
+.kartu-produk h2 { margin: 0.25rem 0 0.4rem; }
+.kartu-harga { font-size: 1.25rem; font-weight: 800; color: #c2410c; }
+.kartu-harga span { font-size: 0.85rem; font-weight: 400; color: #7a6a58; }
+.kartu-stok { font-size: 0.9rem; color: #7a6a58; margin: 0.3rem 0 0.6rem; }
+.badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.85rem; font-weight: 700; }
+.badge-aman { background: #e6f4ea; color: #146031; }
+.badge-bahaya { background: #fdecea; color: #7a1f1a; }
+.badge-habis { background: #e5e0da; color: #5b534a; }
+
+/* Layar POS dua kolom */
+.pos { display: grid; grid-template-columns: 1fr 340px; gap: 1.2rem; align-items: start; }
+.pos-menu input[type="search"] { width: 100%; padding: 0.55rem 0.7rem; border: 1px solid #d8cbb8; border-radius: 8px; font-size: 1rem; margin-bottom: 1rem; }
+.grid-kasir { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+.kartu-kasir h2 { font-size: 1rem; }
+.pos-keranjang { background: #fff; border: 1px solid #eadfce; border-radius: 12px; padding: 1rem; position: sticky; top: 70px; box-shadow: 0 2px 10px rgba(60, 40, 20, 0.08); }
+.pos-keranjang label { display: block; font-weight: 700; margin: 0.7rem 0 0.25rem; }
+.pos-keranjang input[type="number"] { width: 100%; padding: 0.55rem 0.7rem; border: 1px solid #d8cbb8; border-radius: 8px; font-size: 1.1rem; }
+.tabel-keranjang { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.tabel-keranjang th, .tabel-keranjang td { padding: 0.45rem 0.3rem; border-bottom: 1px solid #f0e6d6; text-align: left; }
+.tabel-keranjang input[type="number"] { width: 64px; padding: 0.3rem; }
+.total-bar { display: flex; justify-content: space-between; align-items: baseline; font-size: 1.1rem; margin: 0.6rem 0; }
+.total-bar strong { font-size: 1.3rem; color: #c2410c; }
+.keranjang-kosong td { text-align: center; color: #7a6a58; }
+
+/* Struk & riwayat */
+.struk { max-width: 480px; margin: 0 auto; background: #fff; border: 1px dashed #b9a98f; border-radius: 8px; padding: 1.5rem; }
+.struk h2, .struk .sub { text-align: center; }
+.struk-info div { display: flex; justify-content: space-between; padding: 0.2rem 0; }
+.struk-info dt { font-weight: 700; }
+.struk-info dd { margin: 0; }
+.tombol-struk { text-align: center; margin-top: 1rem; display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
+.kartu-stat { display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.kartu-stat > div { background: #fff; border: 1px solid #eadfce; border-radius: 12px; padding: 1rem 1.4rem; }
+.kartu-stat span { display: block; font-size: 0.9rem; color: #7a6a58; }
+.kartu-stat strong { font-size: 1.4rem; color: #1b7a43; }
+.kartu-transaksi { background: #fff; border: 1px solid #eadfce; border-radius: 12px; padding: 1rem; margin-bottom: 0.8rem; }
+.kartu-transaksi header { display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap; }
+.kartu-transaksi ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+
+@media (max-width: 800px) {
+  .pos { grid-template-columns: 1fr; }
+  .pos-keranjang { position: static; }
+  .nav-kanan { margin-left: 0; }
+}
+@media print {
+  .nav-atas, .tombol-struk, .catatan-kaki { display: none; }
+  body { background: #fff; }
+  .struk { border: none; box-shadow: none; }
+  main.wadah > h1 { display: none; }
+}
+
+/* Menu jual: chip kategori di POS adalah tombol (bukan tautan). */
+.chip-bar .chip { cursor: pointer; font: inherit; }
+/* Pilihan metode bayar Tunai / QRIS di keranjang POS. */
+.pilihan-bayar { display: flex; gap: 1rem; margin: 0.4rem 0 0.8rem; }
+.pilihan-bayar label { font-weight: 600; }
+/* Tombol − / + jumlah di keranjang. */
+.tabel-keranjang td input[type="number"] { width: 3.4rem; text-align: center; }
